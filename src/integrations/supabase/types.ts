@@ -1311,6 +1311,114 @@ export type Database = {
           },
         ]
       }
+      permissoes_trabalho: {
+        Row: {
+          company_id: string | null
+          concluido: boolean
+          created_at: string
+          descricao: string | null
+          empresa_externa: string | null
+          epcs: string[]
+          epis: string[]
+          equipamento: string | null
+          equipamento_desligado: string | null
+          equipamentos: string[]
+          equipe: Json
+          fotos: Json
+          id: string
+          inicio: string | null
+          local: string | null
+          mao_obra: string
+          modo_assinatura: string
+          numero: string
+          obra_id: string | null
+          precaucoes: Json
+          responsaveis: Json
+          riscos: string[]
+          riscos_outros: string | null
+          termino: string | null
+          tipo_outros: string | null
+          tipos: string[]
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          company_id?: string | null
+          concluido?: boolean
+          created_at?: string
+          descricao?: string | null
+          empresa_externa?: string | null
+          epcs?: string[]
+          epis?: string[]
+          equipamento?: string | null
+          equipamento_desligado?: string | null
+          equipamentos?: string[]
+          equipe?: Json
+          fotos?: Json
+          id?: string
+          inicio?: string | null
+          local?: string | null
+          mao_obra?: string
+          modo_assinatura?: string
+          numero?: string
+          obra_id?: string | null
+          precaucoes?: Json
+          responsaveis?: Json
+          riscos?: string[]
+          riscos_outros?: string | null
+          termino?: string | null
+          tipo_outros?: string | null
+          tipos?: string[]
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          company_id?: string | null
+          concluido?: boolean
+          created_at?: string
+          descricao?: string | null
+          empresa_externa?: string | null
+          epcs?: string[]
+          epis?: string[]
+          equipamento?: string | null
+          equipamento_desligado?: string | null
+          equipamentos?: string[]
+          equipe?: Json
+          fotos?: Json
+          id?: string
+          inicio?: string | null
+          local?: string | null
+          mao_obra?: string
+          modo_assinatura?: string
+          numero?: string
+          obra_id?: string | null
+          precaucoes?: Json
+          responsaveis?: Json
+          riscos?: string[]
+          riscos_outros?: string | null
+          termino?: string | null
+          tipo_outros?: string | null
+          tipos?: string[]
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "permissoes_trabalho_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "permissoes_trabalho_obra_id_fkey"
+            columns: ["obra_id"]
+            isOneToOne: false
+            referencedRelation: "obras"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           avatar_url: string | null

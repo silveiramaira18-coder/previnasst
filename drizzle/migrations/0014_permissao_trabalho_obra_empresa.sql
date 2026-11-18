@@ -1,0 +1,2 @@
+DROP TRIGGER IF EXISTS record_company ON public.permissoes_trabalho;
+CREATE TRIGGER record_company BEFORE INSERT OR UPDATE ON public.permissoes_trabalho FOR EACH ROW EXECUTE FUNCTION public.enforce_record_company('obra_id','obras');

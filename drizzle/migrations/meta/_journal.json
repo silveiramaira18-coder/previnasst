@@ -92,6 +92,20 @@
       "when": 1794410792458,
       "tag": "0012_presence_instructor_signature",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1795010195320,
+      "tag": "0013_permissao_trabalho",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1795010211449,
+      "tag": "0014_permissao_trabalho_obra_empresa",
+      "breakpoints": true
     }
   ]
 }
