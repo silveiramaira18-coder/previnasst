@@ -22,6 +22,7 @@ import { Route as NaoConformidadesRouteImport } from './routes/nao-conformidades
 import { Route as NovaInspecaoRouteImport } from './routes/nova-inspecao'
 import { Route as ObrasRouteImport } from './routes/obras'
 import { Route as PerfilRouteImport } from './routes/perfil'
+import { Route as PermissaoTrabalhoRouteImport } from './routes/permissao-trabalho'
 import { Route as PlanoAcaoRouteImport } from './routes/plano-acao'
 import { Route as RelatoriosRouteImport } from './routes/relatorios'
 import { Route as SuporteRouteImport } from './routes/suporte'
@@ -98,6 +99,11 @@ const PerfilRoute = PerfilRouteImport.update({
   path: '/perfil',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PermissaoTrabalhoRoute = PermissaoTrabalhoRouteImport.update({
+  id: '/permissao-trabalho',
+  path: '/permissao-trabalho',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PlanoAcaoRoute = PlanoAcaoRouteImport.update({
   id: '/plano-acao',
   path: '/plano-acao',
@@ -165,6 +171,7 @@ export interface FileRoutesByFullPath {
   '/nova-inspecao': typeof NovaInspecaoRoute
   '/obras': typeof ObrasRoute
   '/perfil': typeof PerfilRoute
+  '/permissao-trabalho': typeof PermissaoTrabalhoRoute
   '/plano-acao': typeof PlanoAcaoRoute
   '/relatorios': typeof RelatoriosRoute
   '/suporte': typeof SuporteRoute
@@ -190,6 +197,7 @@ export interface FileRoutesByTo {
   '/nova-inspecao': typeof NovaInspecaoRoute
   '/obras': typeof ObrasRoute
   '/perfil': typeof PerfilRoute
+  '/permissao-trabalho': typeof PermissaoTrabalhoRoute
   '/plano-acao': typeof PlanoAcaoRoute
   '/relatorios': typeof RelatoriosRoute
   '/suporte': typeof SuporteRoute
@@ -216,6 +224,7 @@ export interface FileRoutesById {
   '/nova-inspecao': typeof NovaInspecaoRoute
   '/obras': typeof ObrasRoute
   '/perfil': typeof PerfilRoute
+  '/permissao-trabalho': typeof PermissaoTrabalhoRoute
   '/plano-acao': typeof PlanoAcaoRoute
   '/relatorios': typeof RelatoriosRoute
   '/suporte': typeof SuporteRoute
@@ -243,6 +252,7 @@ export interface FileRouteTypes {
     | '/nova-inspecao'
     | '/obras'
     | '/perfil'
+    | '/permissao-trabalho'
     | '/plano-acao'
     | '/relatorios'
     | '/suporte'
@@ -268,6 +278,7 @@ export interface FileRouteTypes {
     | '/nova-inspecao'
     | '/obras'
     | '/perfil'
+    | '/permissao-trabalho'
     | '/plano-acao'
     | '/relatorios'
     | '/suporte'
@@ -293,6 +304,7 @@ export interface FileRouteTypes {
     | '/nova-inspecao'
     | '/obras'
     | '/perfil'
+    | '/permissao-trabalho'
     | '/plano-acao'
     | '/relatorios'
     | '/suporte'
@@ -319,6 +331,7 @@ export interface RootRouteChildren {
   NovaInspecaoRoute: typeof NovaInspecaoRoute
   ObrasRoute: typeof ObrasRoute
   PerfilRoute: typeof PerfilRoute
+  PermissaoTrabalhoRoute: typeof PermissaoTrabalhoRoute
   PlanoAcaoRoute: typeof PlanoAcaoRoute
   RelatoriosRoute: typeof RelatoriosRoute
   SuporteRoute: typeof SuporteRoute
@@ -424,6 +437,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PerfilRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/permissao-trabalho': {
+      id: '/permissao-trabalho'
+      path: '/permissao-trabalho'
+      fullPath: '/permissao-trabalho'
+      preLoaderRoute: typeof PermissaoTrabalhoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/plano-acao': {
       id: '/plano-acao'
       path: '/plano-acao'
@@ -511,6 +531,7 @@ const rootRouteChildren: RootRouteChildren = {
   NovaInspecaoRoute: NovaInspecaoRoute,
   ObrasRoute: ObrasRoute,
   PerfilRoute: PerfilRoute,
+  PermissaoTrabalhoRoute: PermissaoTrabalhoRoute,
   PlanoAcaoRoute: PlanoAcaoRoute,
   RelatoriosRoute: RelatoriosRoute,
   SuporteRoute: SuporteRoute,
