@@ -16,6 +16,7 @@ import {
   KanbanSquare,
   TrendingUp,
   FolderOpen,
+  FileCheck2,
 } from "lucide-react";
 
 import { AvatarPerfil } from "@/components/AvatarPerfil";
@@ -50,6 +51,7 @@ const items = [
   { title: "Não Conformidades", to: "/nao-conformidades", icon: TriangleAlert },
   { title: "Gestão Documental", to: "/documentos", icon: FolderOpen },
   { title: "Lista de Presença", to: "/lista-presenca", icon: ClipboardCheck },
+  { title: "Permissão de Trabalho", to: "/permissao-trabalho", icon: FileCheck2 },
   { title: "Plano de Ação", to: "/plano-acao", icon: KanbanSquare, somenteAdminPrincipal: true },
   {
     title: "Dashboard de Tendências",

@@ -36,7 +36,6 @@ function PaginaPT() {
   const { data: logo } = useLogoEmpresa();
   const [editando, setEditando] = useState<PermissaoTrabalho | "nova" | null>(null);
   const [aberta, setAberta] = useState<PermissaoTrabalho | null>(null);
-  const [excluir, setExcluir] = useState<PermissaoTrabalho | null>(null);
   const [assinando, setAssinando] = useState<PapelResponsavel | null>(null);
   const { data: pts = [], isLoading, error } = useQuery({ queryKey: ["pts", perfil?.id], queryFn: listarPTs, enabled: !!perfil });
   const { data: obras = [] } = useQuery({ queryKey: ["obras-pt-nomes"], queryFn: listarObras, enabled: !!perfil });
@@ -53,7 +52,7 @@ function PaginaPT() {
         <p className="font-semibold">{pt.tipos.join(" • ")}</p>
         <p className="text-muted-foreground">{[pt.obra_id ? nomeObra.get(pt.obra_id) : null, pt.local].filter(Boolean).join(" — ")}</p>
         <p className="text-muted-foreground">{dataHora(pt.inicio)} → {dataHora(pt.termino)} · {pt.equipe.length} na equipe</p>
-        <div className="flex flex-wrap gap-2 pt-2"><Button size="sm" onClick={() => setAberta(pt)}>Abrir</Button><Button size="sm" variant="outline" onClick={() => void imprimir(pt)}><Printer className="size-4" /> Imprimir / PDF</Button>{pode(pt) && <><Button size="sm" variant="outline" onClick={() => setEditando(pt)}><Pencil className="size-4" /> Editar</Button><Button size="sm" variant="outline" onClick={() => setExcluir(pt)}><Trash2 className="size-4" /> Excluir</Button></>}</div>
+        <div className="flex flex-wrap gap-2 pt-2"><Button size="sm" onClick={() => setAberta(pt)}>Abrir</Button><Button size="sm" variant="outline" onClick={() => void imprimir(pt)}><Printer className="size-4" /> Imprimir / PDF</Button>{pode(pt) && <><Button size="sm" variant="outline" onClick={() => setEditando(pt)}><Pencil className="size-4" /> Editar</Button><ConfirmacaoExclusao nome={pt.numero} onConfirmar={async () => { try { await excluirPT(pt); toast.success("PT excluída."); atualizar(); } catch (e) { toast.error(e instanceof Error ? e.message : "Falha ao excluir."); } }}><Button size="sm" variant="outline"><Trash2 className="size-4" /> Excluir</Button></ConfirmacaoExclusao></>}</div>
       </CardContent></Card>)}</div>}
 
     <Dialog open={!!editando} onOpenChange={o => !o && setEditando(null)}><DialogContent className="max-h-[92vh] max-w-3xl overflow-y-auto"><DialogHeader><DialogTitle>{editando === "nova" ? "Nova Permissão de Trabalho" : "Editar Permissão de Trabalho"}</DialogTitle></DialogHeader>{editando && <FormularioPT pt={editando === "nova" ? null : editando} onCancelar={() => setEditando(null)} onSalvo={() => { setEditando(null); atualizar(); }} />}</DialogContent></Dialog>
@@ -70,6 +69,5 @@ function PaginaPT() {
       await atualizarPT(aberta.id, { responsaveis }); setAberta({ ...aberta, responsaveis }); setAssinando(null); atualizar(); toast.success("Assinatura salva.");
     }} />
 
-    <ConfirmacaoExclusao open={!!excluir} onOpenChange={o => !o && setExcluir(null)} titulo="Excluir Permissão de Trabalho?" descricao={`A PT ${excluir?.numero ?? ""} e suas fotos serão apagadas.`} onConfirmar={async () => { if (!excluir) return; try { await excluirPT(excluir); toast.success("PT excluída."); atualizar(); } catch (e) { toast.error(e instanceof Error ? e.message : "Falha ao excluir."); } setExcluir(null); }} />
   </div>;
 }
