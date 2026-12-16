@@ -25,3 +25,10 @@
 - [x] Nome e cargo do responsável por ministrar no cadastro/edição da lista.
 - [x] Assinatura digital do instrutor na tela e bloco no rodapé do PDF e da impressão, com linha vazia na folha em branco e no modo manual.
 - [x] Regra de exportação testada e PDF conferido em imagem (nome, cargo e assinatura dentro da caixa).
+# Permissão de Trabalho
+- [ ] Concluir formulário, fotos, assinaturas, impressão, permissões e testes.
+
+# Modo visitante
+- [ ] Entrada sem cadastro, navegação por todos os módulos com dados apenas fictícios/estados vazios.
+- [ ] Pedir conta em ações de gravação; nenhuma leitura ou gravação de dados reais.
+- [ ] Verificar navegação, convite ao cadastro e preservação do acesso autenticado.

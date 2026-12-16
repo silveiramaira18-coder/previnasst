@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
+import { CHAVE_VISITANTE } from "@/lib/visitante";
 import { registrarUsuarioNaPlanilha } from "@/lib/drive.functions";
 
 export const Route = createFileRoute("/auth")({
@@ -47,6 +48,7 @@ function AuthPage() {
   const [verSenha2, setVerSenha2] = useState(false);
 
   const destino = () => {
+    sessionStorage.removeItem(CHAVE_VISITANTE);
     const token = sessionStorage.getItem("previna-convite");
     if (token && /^[a-f0-9]{64}$/.test(token)) {
       sessionStorage.removeItem("previna-convite");
@@ -127,12 +129,14 @@ function AuthPage() {
           <span className="font-display text-2xl font-bold">Previna SST</span>
         </div>
 
+        <Button size="lg" variant="outline" className="h-auto min-h-12 w-full whitespace-normal" onClick={() => { sessionStorage.setItem(CHAVE_VISITANTE, "1"); window.location.assign("/"); }}>Conhecer o app sem cadastro</Button>
+
         <Card>
           <CardHeader>
             <CardTitle className="text-base">Acesso ao sistema</CardTitle>
           </CardHeader>
           <CardContent>
-            <Tabs defaultValue="entrar">
+            <Tabs defaultValue={sessionStorage.getItem("previna-auth-aba") === "criar" ? "criar" : "entrar"}>
               <TabsList className="grid w-full grid-cols-2">
                 <TabsTrigger value="entrar">Entrar</TabsTrigger>
                 <TabsTrigger value="criar">Criar conta</TabsTrigger>

@@ -9,8 +9,10 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
+import { ModoVisitante } from "@/components/ModoVisitante";
+import { CHAVE_VISITANTE } from "@/lib/visitante";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AppSidebar } from "@/components/AppSidebar";
@@ -151,6 +153,12 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+
+  const [visitante, setVisitante] = useState(false);
+  const [pronto, setPronto] = useState(false);
+  useEffect(() => { setVisitante(sessionStorage.getItem(CHAVE_VISITANTE) === "1"); setPronto(true); }, []);
+  if (!pronto) return <div className="grid min-h-screen place-items-center">Carregando Previna SST…</div>;
+  if (visitante && pathname !== "/auth") return <TemaProvider><ModoVisitante pathname={pathname} /></TemaProvider>;
 
   if (pathname === "/auth" || pathname === "/convite" || pathname.startsWith("/resposta/")) {
     return (

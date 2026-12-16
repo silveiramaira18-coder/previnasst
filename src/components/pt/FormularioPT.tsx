@@ -39,12 +39,12 @@ export function FormularioPT({ pt, onSalvo, onCancelar }: { pt: PermissaoTrabalh
   const { data: funcoes = [] } = useQuery({ queryKey: ["funcoes-personalizadas", null], queryFn: () => listarFuncoesPersonalizadas(null) });
   const cargos = [...new Set([...FUNCOES_CONSTRUCAO, ...funcoes.map(f => f.name), ...colaboradores.map(c => c.role_title ?? "").filter(Boolean)])].sort(ordenarAZ);
 
-  const adicionarMembro = () => { if (!membro.nome.trim()) return toast.error("Informe o nome do colaborador."); set("equipe", normalizarEquipe([...d.equipe, membro])); setMembro({ nome: "", funcao: "", empresa: "", cpf: "" }); };
+  const adicionarMembro = () => { if (!membro.nome.trim()) { toast.error("Informe o nome do colaborador."); return; } set("equipe", normalizarEquipe([...d.equipe, membro])); setMembro({ nome: "", funcao: "", empresa: "", cpf: "" }); };
   const doColaborador = (id: string) => { const c = colaboradores.find(x => x.id === id); if (c) setMembro({ nome: c.name, funcao: c.role_title ?? "", empresa: perfil?.empresa ?? "", cpf: c.cpf ? formatarCpf(c.cpf) : "" }); };
   const anexarMembro = async (i: number, f?: File) => { if (!f) return; try { const caminho = await enviarArquivoPT(f); set("equipe", d.equipe.map((m, j) => j === i ? { ...m, anexo: caminho } : m)); } catch (e) { toast.error(e instanceof Error ? e.message : "Falha no anexo."); } };
 
   const salvar = async () => {
-    const erro = validarPT(d); if (erro) return toast.error(erro);
+    const erro = validarPT(d); if (erro) { toast.error(erro); return; }
     setSalvando(true);
     try {
       const ativas = new Set(precaucoesAtivas(d.tipos).flatMap(g => g.perguntas));

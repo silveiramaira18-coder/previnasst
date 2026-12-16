@@ -26,7 +26,7 @@ export type RespostaPrecaucao = "S" | "N" | "NA";
 
 /** Perguntas de precaução exibidas: gerais sempre; específicas só dos tipos marcados. */
 export function precaucoesAtivas(tipos: string[]): { grupo: string; perguntas: string[] }[] {
-  return [{ grupo: "Precauções obrigatórias para qualquer natureza de serviço", perguntas: PRECAUCOES_GERAIS }, ...TIPOS_PT.filter(t => tipos.includes(t) && PRECAUCOES_POR_TIPO[t]).map(t => ({ grupo: `Precauções específicas — ${t}`, perguntas: PRECAUCOES_POR_TIPO[t] }))];
+  return [{ grupo: "Precauções obrigatórias para qualquer natureza de serviço", perguntas: PRECAUCOES_GERAIS }, ...TIPOS_PT.filter(t => tipos.includes(t) && PRECAUCOES_POR_TIPO[t]).map(t => ({ grupo: `Precauções específicas — ${t}`, perguntas: PRECAUCOES_POR_TIPO[t] ?? [] }))];
 }
 
 /** Ordena a equipe por nome (A-Z) e força caixa alta no nome e na empresa. */

@@ -8,7 +8,7 @@ import { enviarArquivoPT, type EtapaFoto, type FotoPT } from "@/lib/pt";
 
 export function Miniatura({ caminho, onRemover, legenda }: { caminho: string; onRemover?: () => void; legenda?: string | null }) {
   const { data: url } = useQuery({ queryKey: ["url-assinada", caminho], queryFn: () => urlAssinada(caminho), staleTime: 30 * 60_000 });
-  return <figure className="relative w-24"><div className="size-24 overflow-hidden rounded-md border bg-muted">{url && (/\.pdf$/i.test(caminho) ? <a href={url} target="_blank" rel="noreferrer" className="flex size-full items-center justify-center text-xs font-semibold">PDF</a> : <img src={url} alt={legenda ?? "Foto"} className="size-full object-cover" />)}</div>{legenda && <figcaption className="mt-1 truncate text-[11px] text-muted-foreground">{legenda}</figcaption>}{onRemover && <button type="button" aria-label="Remover foto" onClick={onRemover} className="absolute -right-2 -top-2 rounded-full bg-destructive p-1 text-destructive-foreground"><X className="size-3" /></button>}</figure>;
+  return <figure className="relative w-24"><div className="size-24 overflow-hidden rounded-md border bg-muted">{url && (/\.pdf$/i.test(caminho) ? <a href={url} target="_blank" rel="noreferrer" className="flex size-full items-center justify-center text-xs font-semibold">PDF</a> : <img src={url} alt={legenda ?? "Foto"} className="size-full object-cover" />)}</div>{legenda && <figcaption className="mt-1 truncate text-[11px] text-muted-foreground">{legenda}</figcaption>}{onRemover && <Button size="icon" variant="destructive" type="button" aria-label="Remover foto" onClick={onRemover} className="absolute -right-2 -top-2 rounded-full bg-destructive p-1 text-destructive-foreground"><X className="size-3" /></Button>}</figure>;
 }
 
 /** Upload de fotos de uma etapa da PT (local, EPIs ou equipe). */
@@ -33,6 +33,6 @@ export function FotosEtapa({ etapa, fotos, onChange, rotulo, refs }: { etapa: Et
       <Button type="button" variant="secondary" disabled={enviando} onClick={() => input.current?.click()}><Camera className="size-4" /> {enviando ? "Enviando…" : rotulo}</Button>
       <input ref={input} type="file" accept="image/*" capture="environment" multiple hidden onChange={e => void enviar(e.target.files)} />
     </div>
-    {desta.length > 0 && <div className="flex flex-wrap gap-3">{desta.map(f => <Miniatura key={f.caminho} caminho={f.caminho} legenda={f.ref} onRemover={() => onChange(fotos.filter(x => x.caminho !== f.caminho))} />)}</div>}
+    {desta.length > 0 && <div className="flex flex-wrap gap-3">{desta.map(f => <Miniatura key={f.caminho} caminho={f.caminho} legenda={f.ref ?? null} onRemover={() => onChange(fotos.filter(x => x.caminho !== f.caminho))} />)}</div>}
   </div>;
 }

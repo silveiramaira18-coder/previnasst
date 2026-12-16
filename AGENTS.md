@@ -15,3 +15,6 @@
 - Tenant identity comes from protected company memberships and server-stored active company context; never infer membership from names or editable profile fields.
 - Tenant RLS and relationship triggers govern every operational table and private asset; preserve author-only mutations and global administrator access.
 - Company selection and invitation acceptance reload the document to discard previous tenant caches and form state; offline photos must retain their originating user and company.
+
+- Work permits use a separate tenant-protected table and pure conditional-checklist rules; private attachments stay under the originating company path.
+- Visitor mode mounts a separate empty demonstration shell instead of operational routes, preventing real queries, uploads and mutations without weakening RLS.

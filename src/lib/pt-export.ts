@@ -2,7 +2,7 @@ import { urlAssinada } from "@/lib/fotos";
 import { PAPEIS, type PermissaoTrabalho } from "@/lib/pt";
 import { precaucoesAtivas } from "@/lib/pt-regras";
 
-const esc = (s: unknown) => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]!));
+const esc = (s: unknown) => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c] ?? c));
 const dataHora = (iso: string | null) => iso ? new Date(iso).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }) : "—";
 const lista = (xs: string[]) => xs.length ? xs.map(esc).join(" • ") : "—";
 
