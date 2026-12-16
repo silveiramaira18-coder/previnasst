@@ -26,9 +26,10 @@
 - [x] Assinatura digital do instrutor na tela e bloco no rodapé do PDF e da impressão, com linha vazia na folha em branco e no modo manual.
 - [x] Regra de exportação testada e PDF conferido em imagem (nome, cargo e assinatura dentro da caixa).
 # Permissão de Trabalho
-- [ ] Concluir formulário, fotos, assinaturas, impressão, permissões e testes.
+- [x] Formulário, fotos, assinaturas, impressão e permissões implementados; regras testadas.
+- [ ] Teste autenticado completo da PT: criação de sessão temporária não autorizada.
 
 # Modo visitante
-- [ ] Entrada sem cadastro, navegação por todos os módulos com dados apenas fictícios/estados vazios.
-- [ ] Pedir conta em ações de gravação; nenhuma leitura ou gravação de dados reais.
-- [ ] Verificar navegação, convite ao cadastro e preservação do acesso autenticado.
+- [x] Entrada sem cadastro e navegação nos 12 módulos com estados vazios de demonstração.
+- [x] Pedir conta nas ações; teste confirmou zero chamadas operacionais na demonstração.
+- [x] Navegação desktop/celular, recarga e convite ao cadastro conferidos; acesso autenticado existente preservado.
